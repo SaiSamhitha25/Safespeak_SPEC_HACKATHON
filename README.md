@@ -1,6 +1,6 @@
 # SafeSpeak
 
-> **Anonymous · Multilingual · Safe** — A human-centered platform for anonymous, multilingual peer health support.
+> **Anonymous · Multilingual · Safe** — A human-centered platform for anonymous, multilingual peer health support built with **Next.js**, **React**, and **TypeScript**.
 
 ---
 
@@ -20,52 +20,70 @@ People often hesitate to talk about sensitive issues — stress, anxiety, loneli
 ## Project Structure
 
 ```text
-SafeSpeak/
-├── index.html                  # Landing page
-│
-├── frontend/
-│   ├── components/
-│   │   ├── app-main.js         # App bootstrap
-│   │   ├── app-state.js        # Shared state
-│   │   ├── chat.js             # Chat rendering & logic
-│   │   ├── landing-demo.js     # Hero animated bidirectional demo
-│   │   ├── onboarding.js       # Onboarding flow (4 steps)
-│   │   ├── safety.js           # Client safety interface
-│   │   ├── scroll-reveal.js    # Scroll animations
-│   │   └── translator.js       # Translation interface
-│   │
-│   ├── pages/
-│   │   └── app.html            # Onboarding + Chat page
-│   │
-│   ├── assets/
-│   └── styles/
-│       ├── main.css            # Warm Ivory / Burgundy design system
-│       ├── landing.css         # Landing page styles
-│       └── app.css             # App (onboarding + chat) styles
-│
-├── backend/
-│   ├── services/
-│   │   ├── translationService.js # Gemini translation service
-│   │   ├── safetyService.js      # Gemini crisis safety service
-│   │   ├── moderationService.js  # Gemini bullying & medical moderation
-│   │   ├── auth.service.js       # Anonymous Firebase Auth
-│   │   └── matching.service.js   # Preference-aware matching queue
-│   │
+safespeak/
+├── app/
+│   ├── layout.tsx                # Root layout with fonts, metadata, global styles
+│   ├── page.tsx                  # Landing page (Hero, Demo, How it works, Why, Privacy, Footer)
+│   ├── app/
+│   │   └── page.tsx              # Onboarding & Live Chat application
 │   ├── api/
-│   │   └── translate.api.js      # Express API routes
-│   │
-│   ├── config/
-│   │   └── firebase-config.js    # Firebase initialization
-│   │
-│   └── server.js                 # Backend server
+│   │   ├── match/
+│   │   │   ├── events/route.ts   # SSE real-time matching queue
+│   │   │   └── cancel/route.ts   # Cancel matching endpoint
+│   │   ├── chat/
+│   │   │   ├── stream/route.ts   # SSE real-time chat room stream
+│   │   │   └── send/route.ts     # Send chat message to room
+│   │   ├── demo/
+│   │   │   └── chat/route.ts     # Gemini SafeSpeak Demo Companion
+│   │   ├── translate/route.ts    # Gemini bidirectional translation
+│   │   ├── safety/route.ts       # Gemini crisis safety detection
+│   │   └── moderate/route.ts     # Gemini bullying & medical advice moderation
+│   └── globals.css               # Design system tokens, utilities, and animations
 │
-├── firebase/
-│   └── rules/
-│       └── database.rules.json   # Realtime DB security rules
+├── components/
+│   ├── landing/
+│   │   ├── Navbar.tsx            # Navigation with scroll blur
+│   │   ├── Hero.tsx              # Hero section
+│   │   ├── BidirectionalDemo.tsx # Animated two-way translation interactive demo
+│   │   ├── HowItWorks.tsx        # 3-step workflow
+│   │   ├── WhySafeSpeak.tsx      # Core values
+│   │   ├── PrivacySection.tsx    # Identity privacy card
+│   │   ├── BottomCTA.tsx         # Bottom call to action
+│   │   └── Footer.tsx            # Navigation, contact, medical disclaimer
+│   ├── app/
+│   │   ├── AppHeader.tsx         # App logo bar with dynamic step indicator
+│   │   ├── ProgressDots.tsx      # 4-step progress dots
+│   │   ├── StepEntry.tsx         # Screen 0: Anonymous entry
+│   │   ├── StepLanguage.tsx      # Screen 1: Language selection (EN, HI, TE, TA)
+│   │   ├── StepConcern.tsx       # Screen 2: Topic selection (Exam, Anxiety, etc.)
+│   │   ├── StepNeed.tsx          # Screen 3: Preference (Listen, Advice, Talk)
+│   │   ├── StepMatching.tsx      # Screen 4: Real-time ripple animation & 7s fallback
+│   │   ├── ChatScreen.tsx        # Real-time chat with translation toggles & status
+│   │   ├── SafetyBanner.tsx      # Non-alarmist crisis/moderation banner with helplines
+│   │   └── LeaveModal.tsx        # Leave room confirmation dialog
+│   └── ui/
+│       ├── Toast.tsx             # Toast notification system
+│       └── ScrollReveal.tsx      # Viewport intersection observer for scroll reveal
 │
-├── .env.example                  # Environment variables template
-├── .gitignore
-└── README.md
+├── lib/
+│   ├── services/
+│   │   ├── matchingService.ts    # In-memory queue & active rooms store
+│   │   ├── translationService.ts # Gemini emotion-preserving translation + fallback
+│   │   ├── safetyService.ts      # Gemini crisis classification + helpline info
+│   │   ├── moderationService.ts  # Gemini harassment & medical advice moderation
+│   │   └── demoCompanionService.ts # Gemini demo companion assistant
+│   ├── constants.ts              # Language codes, concerns, sample translations, hotlines
+│   └── types.ts                  # TypeScript types for state, chat, APIs
+│
+├── hooks/
+│   ├── useOnboarding.ts          # State machine for the 4 onboarding steps
+│   ├── useMatching.ts            # SSE matching queue hook
+│   └── useChat.ts                # Real-time chat & demo companion hook
+│
+├── public/                       # Static assets (hero-illustration, images)
+├── package.json                  # Next.js, React, TypeScript dependencies
+├── tsconfig.json                 # TypeScript compiler configuration
+└── next.config.mjs               # Next.js configuration
 ```
 
 ---
@@ -78,10 +96,21 @@ SafeSpeak/
    # Add your GEMINI_API_KEY in .env
    ```
 
-2. **Start the backend server**:
+2. **Install dependencies**:
    ```bash
-   node backend/server.js
+   npm install
+   ```
+
+3. **Start development server**:
+   ```bash
+   npm run dev
    # Running on http://localhost:3000
+   ```
+
+4. **Build and start production server**:
+   ```bash
+   npm run build
+   npm start
    ```
 
 ---
@@ -89,15 +118,15 @@ SafeSpeak/
 ## User Flow
 
 ```text
-Landing Page
+Landing Page (/)
     │
     ▼  Click "Get Started"
 Anonymous Entry → Language Selection → Concern Selection → What do you need right now?
                                                                       │
                                                                       ▼  Click "Find Someone"
-                                                                 Matching Queue
+                                                                 Matching Queue (/api/match/events)
                                                                       │
-                                                                      ▼  Matched
+                                                                      ▼  Matched (or 7s Demo Fallback)
                                                                  Human-to-Human Chat
                                                             (Gemini assisted in background)
 ```
@@ -112,10 +141,10 @@ Anonymous Entry → Language Selection → Concern Selection → What do you nee
 
 ---
 
-## Gemini & Firebase API Architecture
+## Gemini & Real-Time Architecture
 
-- **Firebase**: Handles Anonymous Authentication, Cloud Firestore / Realtime DB, and real-time human-to-human messaging.
-- **Gemini API**: Operates quietly as an unseen backend service layer:
+- **Next.js App Router & SSE**: Real-time Server-Sent Events for the matching queue and live human-to-human rooms.
+- **Gemini API**: Operates quietly as a background service layer:
   1. **Translation**: Preserves emotional tone and mixed-language nuance (Hinglish/Tamlish).
   2. **Safety**: Crisis/self-harm classification with crisis support helplines.
   3. **Moderation**: Bullying, abuse, and dangerous medical advice detection.
