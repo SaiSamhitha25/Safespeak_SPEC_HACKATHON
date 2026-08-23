@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeSpeak — Anonymous, Multilingual Health Support</title>
+  <meta name="description" content="A quiet, safe space to talk about what you're going through — in the language you're comfortable with. No name or profile required." />
+  <meta property="og:title" content="SafeSpeak — Talk freely. Be heard. Stay anonymous." />
+  <meta property="og:description" content="Anonymous, multilingual peer chat with automatic translation." />
+  <meta name="theme-color" content="#F7F1E8" />
+  <link rel="stylesheet" href="frontend/styles/main.css" />
+  <link rel="stylesheet" href="frontend/styles/landing.css" />
+</head>
+<body>
+
+  <!-- ══════════════════ NAV ══════════════════ -->
+  <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo" aria-label="SafeSpeak home">
+          <div class="nav__logo-icon" aria-hidden="true">🕊️</div>
+          <span>SafeSpeak</span>
+        </a>
+        <ul class="nav__links" role="list">
+          <li><a href="#how-it-works" class="nav__link">How it works</a></li>
+          <li><a href="#why" class="nav__link">Why SafeSpeak</a></li>
+          <li><a href="#privacy" class="nav__link">Privacy</a></li>
+          <li>
+            <a href="frontend/pages/app.html" class="btn btn--primary" id="nav-cta" style="padding: 10px 22px; font-size: 14px;">
+              Get Started →
+            </a>
+          </li>
+        </ul>
+        <!-- Mobile CTA -->
+        <a href="frontend/pages/app.html" class="btn btn--primary" id="mobile-cta" style="padding: 9px 18px; font-size: 13.5px; display: none;">
+          Get Started →
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__content">
+          <div class="hero__eyebrow chip chip--primary">
+            <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+            Anonymous · Multilingual · Safe
+          </div>
+
+          <h1 class="hero__title" id="hero-title">
+            Talk freely.<br />
+            <em>Be heard. Stay anonymous.</em>
+          </h1>
+
+          <p class="hero__subtitle">
+            A quiet space to talk about what you're going through — in the language you're comfortable with.
+          </p>
+
+          <div class="hero__actions">
+            <a href="frontend/pages/app.html" class="btn btn--primary btn--lg" id="hero-cta">
+              Get Started →
+            </a>
+          </div>
+
+          <!-- ── Interactive Bidirectional Chat Demo Visual ── -->
+          <div class="demo-stage" aria-label="Demonstration of bidirectional multilingual translation chat" role="region">
+            <div class="demo-card">
+              <div class="demo-header">
+                <div class="demo-participant">
+                  <div class="demo-avatar demo-avatar--a" aria-hidden="true">A</div>
+                  <div class="demo-participant-info">
+                    <span class="demo-participant-name">Anonymous A</span>
+                    <span class="demo-participant-lang">Speaks Hindi</span>
+                  </div>
+                </div>
+
+                <div class="demo-badge">
+                  <span aria-hidden="true" style="color: var(--clr-gold);">⟷</span>
+                  <span>Automatic Two-Way Translation</span>
+                </div>
+
+                <div class="demo-participant">
+                  <div class="demo-participant-info" style="text-align: right;">
+                    <span class="demo-participant-name">Anonymous B</span>
+                    <span class="demo-participant-lang">Speaks English</span>
+                  </div>
+                  <div class="demo-avatar demo-avatar--b" aria-hidden="true">B</div>
+                </div>
+              </div>
+
+              <!-- Animated conversation container -->
+              <div class="demo-messages" id="demo-messages" aria-live="polite">
+                <!-- JS drives bidirectional chat animation here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ HOW IT WORKS ══════════════════ -->
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="chip chip--primary" style="margin: 0 auto var(--space-sm);">Simple & Mindful</div>
+          <h2 id="how-title">How SafeSpeak works</h2>
+          <p>Connect with a supportive peer in three peaceful steps.</p>
+        </div>
+
+        <div class="how-grid">
+          <div class="how-card reveal reveal-delay-1">
+            <div class="how-step-num" aria-hidden="true">01</div>
+            <h3 class="how-title">Choose</h3>
+            <p class="how-desc">
+              Choose your language, concern, and what you need right now. No registration or name required.
+            </p>
+          </div>
+
+          <div class="how-card reveal reveal-delay-2">
+            <div class="how-step-num" aria-hidden="true">02</div>
+            <h3 class="how-title">Connect</h3>
+            <p class="how-desc">
+              Get matched with another real anonymous peer who shares a similar concern.
+            </p>
+          </div>
+
+          <div class="how-card reveal reveal-delay-3">
+            <div class="how-step-num" aria-hidden="true">03</div>
+            <h3 class="how-title">Talk</h3>
+            <p class="how-desc">
+              Chat anonymously with automatic two-way translation in real-time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ WHY SAFESPEAK ══════════════════ -->
+    <section class="section" id="why" style="background: var(--clr-surface-2);" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="chip chip--primary" style="margin: 0 auto var(--space-sm);">Designed for Humans</div>
+          <h2 id="why-title">Why SafeSpeak</h2>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card reveal reveal-delay-1">
+            <h3 class="why-card__title">Anonymous</h3>
+            <p class="why-card__desc">
+              No name or profile required. Speak without fear of judgment or recognition.
+            </p>
+          </div>
+
+          <div class="why-card reveal reveal-delay-2">
+            <h3 class="why-card__title">Multilingual</h3>
+            <p class="why-card__desc">
+              Speak in the language you're comfortable with. Automatic translation preserves emotional meaning.
+            </p>
+          </div>
+
+          <div class="why-card reveal reveal-delay-3">
+            <h3 class="why-card__title">Safer</h3>
+            <p class="why-card__desc">
+              Basic safety and moderation help protect conversations while keeping support gentle and constructive.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ PRIVACY ══════════════════ -->
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="privacy-card reveal">
+          <h3 id="privacy-title">Your identity stays yours.</h3>
+          <p>
+            SafeSpeak does not require your name, phone number, email, or profile picture to start a conversation. You enter anonymously, talk safely, and leave whenever you wish.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ BOTTOM CTA ══════════════════ -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-bottom reveal">
+          <h2 id="cta-title">Ready to talk?</h2>
+          <p>Step into a safe, judgment-free space created to listen.</p>
+          <a href="frontend/pages/app.html" class="btn btn--primary btn--lg" id="bottom-cta">
+            Get Started →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════════ FOOTER & SAFETY SECTION ══════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      
+      <!-- Top Grid: Platform / Connect / Contact -->
+      <div class="footer-grid">
+        
+        <!-- Platform Area -->
+        <div class="footer-col footer-col--platform">
+          <a href="index.html" class="nav__logo" style="font-size: 20px; margin-bottom: 12px;">
+            <div class="nav__logo-icon" aria-hidden="true">🕊️</div>
+            <span>SafeSpeak</span>
+          </a>
+          <p class="footer-platform-desc">
+            A private space for meaningful peer connection — without language barriers.
+          </p>
+        </div>
+
+        <!-- Contact & Inquiries -->
+        <div class="footer-col">
+          <h4 class="footer-col__title">CONTACT</h4>
+          <div class="footer-contact-item">
+            <span class="footer-contact-label">INQUIRIES</span>
+            <a href="mailto:contact@safespeak.org" class="footer-contact-link">contact@safespeak.org</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-col__title">NAVIGATION</h4>
+          <ul class="footer-links-list" role="list">
+            <li><a href="#privacy" class="footer-link">Privacy</a></li>
+            <li><a href="#how-it-works" class="footer-link">How it works</a></li>
+            <li><a href="#why" class="footer-link">Why SafeSpeak</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="footer-divider"></div>
+
+      <!-- Safety Disclaimer Box -->
+      <div class="footer-disclaimer-box" role="note" aria-label="Medical Disclaimer">
+        <p class="footer-disclaimer-text">
+          <strong>Disclaimer:</strong> SafeSpeak is a peer-support platform and does not provide medical advice or diagnosis. If you are in immediate danger or experiencing a crisis, please seek help from a qualified healthcare professional or appropriate emergency/crisis service.
+        </p>
+      </div>
+
+      <!-- Bottom Bar: Copyright & Links -->
+      <div class="footer-bottom-bar">
+        <div class="footer-links-inline">
+          <a href="#privacy" class="footer-inline-link">Safety</a>
+          <span class="footer-dot">•</span>
+          <a href="#privacy" class="footer-inline-link">Privacy</a>
+          <span class="footer-dot">•</span>
+          <a href="#privacy" class="footer-inline-link">Terms</a>
+        </div>
+        <div class="footer-copyright">
+          © 2026 SafeSpeak. All rights reserved.
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="frontend/components/landing-demo.js"></script>
+  <script src="frontend/components/scroll-reveal.js"></script>
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Mobile CTA button visibility
+    const mobileCta = document.getElementById('mobile-cta');
+    function checkMobile() {
+      if (window.innerWidth <= 640) {
+        mobileCta.style.display = 'inline-flex';
+      } else {
+        mobileCta.style.display = 'none';
+      }
+    }
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+  </script>
+</body>
+</html>

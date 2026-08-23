@@ -1,0 +1,38 @@
+{
+  "database": {
+    "rules": {
+      ".read": false,
+      ".write": false,
+
+      "queue": {
+        "$concern": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChildren(['uid', 'lang', 'concern', 'timestamp'])"
+          }
+        }
+      },
+
+      "sessions": {
+        "$sessionId": {
+          ".read": "auth != null && data.child('users').val().indexOf(auth.uid) >= 0",
+          ".write": "auth != null && (data.child('users').val().indexOf(auth.uid) >= 0 || !data.exists())",
+          ".validate": "newData.hasChildren(['users', 'concern', 'createdAt'])"
+        }
+      },
+
+      "chats": {
+        "$sessionId": {
+          "messages": {
+            "$messageId": {
+              ".read": "auth != null && root.child('sessions').child($sessionId).child('users').val().indexOf(auth.uid) >= 0",
+              ".write": "auth != null && root.child('sessions').child($sessionId).child('users').val().indexOf(auth.uid) >= 0",
+              ".validate": "newData.hasChildren(['senderId', 'text', 'timestamp', 'fromLang'])"
+            }
+          }
+        }
+      }
+    }
+  }
+}
